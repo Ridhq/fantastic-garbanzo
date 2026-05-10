@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Maafin Aku Ya? 🥺</title>
+    <!-- Import Font Quicksand -->
+  <link rel="stylesheet"href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@500;700&display=swap" rel="stylesheet">
+    </head>
+<body>
+
+    <!-- Background Animasi Hati -->
+    <div class="hearts-container" id="hearts-container"></div>
+
+    <!-- AUDIO PLAYER HIDDEN -->
+    <!-- GANTI LINK LAGU MP3 DI BAGIAN 'src' -->
+    <audio id="bgm" loop>
+        <source src="Teman_Hidup(1).mp3" type="audio/mpeg">
+    </audio>
+
+    <div class="content">
+        <!-- TEKS PEMBUKA (Silakan Edit) -->
+        <h1>Halo Sayangku... <br> Maafin aku ya,Rea Sayangg? 🥺</h1>
+
+        <!-- GAMBAR/GIF UTAMA (Silakan Edit src-nya) -->
+        <!-- Rekomendasi: Cari GIF Quby/Pentol menangis di tenor.com -->
+        <img class="main-gif" src="nailong-yellow-dragon.gif" alt="Crying Character">
+
+        <br>
+
+        <!-- TOMBOL MUSIK -->
+        <button class="music-btn" id="music-btn">
+            ❤️ Klik untuk dengerin lagu kita 🎶
+        </button>
+
+        <!-- TOMBOL PILIHAN -->
+        <div class="buttons-container">
+            <button class="btn btn-yes" id="btn-yes">Iya, Aku Maafin 💖</button>
+            <button class="btn btn-no" id="btn-no">Gak Mau! 😤</button>
+        </div>
+    </div>
+
+    <!-- POP-UP MODAL (Berhasil Dimaafkan) -->
+    <div class="modal-overlay" id="modal">
+        <div class="modal-content">
+            <!-- GAMBAR/GIF MODAL (Silakan Edit src-nya) -->
+            <!-- Rekomendasi: Cari GIF pelukan di tenor.com -->
+            <img class="modal-gif" src="https://media.tenor.com/9Y1m1k-kLh8AAAAj/tkthao219-bubududu.gif" alt="Hugging Character">
+            
+            <!-- TEKS MODAL (Silakan Edit) -->
+            <h2>Yeeey! Makasih sayangku! I love you so much! 🥰</h2>
+            
+            <button class="btn-close" id="btn-close">Cinii Cayang Peluk 🫂</button>
+        </div>
+    </div>
+  
+    <script>
+        // === LOGIKA JAVASCRIPT ===
+
+        // 1. Membuat Background Hati Melayang secara Dinamis
+        const heartsContainer = document.getElementById('hearts-container');
+        function createHeart() {
+            const heart = document.createElement('div');
+            heart.classList.add('heart');
+            heart.innerHTML = Math.random() > 0.5 ? '🤍' : '🩷'; // Varian hati putih & pink
+            heart.style.left = Math.random() * 100 + 'vw';
+            heart.style.animationDuration = (Math.random() * 3 + 3) + 's'; // 3-6 detik
+            heartsContainer.appendChild(heart);
+            
+            // Hapus elemen setelah animasi selesai agar memori tidak penuh
+            setTimeout(() => {
+                heart.remove();
+            }, 6000);
+        }
+        setInterval(createHeart, 300); // Munculkan hati setiap 300ms
+
+        // 2. Fitur Background Music (BGM)
+        const musicBtn = document.getElementById('music-btn');
+        const bgm = document.getElementById('bgm');
+        let isPlaying = false;
+
+        musicBtn.addEventListener('click', () => {
+            if (isPlaying) {
+                bgm.pause();
+                musicBtn.classList.remove('playing');
+                musicBtn.innerHTML = '❤️ Klik untuk dengerin lagu kita 🎶';
+            } else {
+                bgm.play();
+                musicBtn.classList.add('playing');
+                musicBtn.innerHTML = '⏸️ Jeda Lagu';
+            }
+            isPlaying = !isPlaying;
+        });
+
+        // 3. Logika Tombol "Gak Mau!" (Berlari / Menghindar)
+        const btnNo = document.getElementById('btn-no');
+
+        // Fungsi kalkulasi posisi acak
+        const moveButton = () => {
+            // Ubah position jadi fixed agar bisa bebas bergerak di layar
+            btnNo.style.position = 'fixed';
+            
+            // Hitung ruang layar yang tersedia dikurangi ukuran tombol
+            const maxX = window.innerWidth - btnNo.offsetWidth - 20;
+            const maxY = window.innerHeight - btnNo.offsetHeight - 20;
+            
+            // Dapatkan posisi acak (hindari koordinat negatif)
+            const randomX = Math.max(10, Math.floor(Math.random() * maxX));
+            const randomY = Math.max(10, Math.floor(Math.random() * maxY));
+            
+            // Terapkan posisi baru
+            btnNo.style.left = randomX + 'px';
+            btnNo.style.top = randomY + 'px';
+        };
+
+        // Event listener untuk Laptop (Mouse Hover)
+        btnNo.addEventListener('mouseover', moveButton);
+        
+        // Event listener untuk HP (Layar Sentuh)
+        btnNo.addEventListener('touchstart', (e) => {
+            e.preventDefault(); // Mencegah tombol tidak sengaja terklik
+            moveButton();
+        });
+
+        // 4. Logika Pop-Up Modal (Berhasil Dimaafkan)
+        const btnYes = document.getElementById('btn-yes');
+        const modal = document.getElementById('modal');
+        const btnClose = document.getElementById('btn-close');
+
+        btnYes.addEventListener('click', () => {
+            modal.classList.add('active');
+            // Menambah efek hati meledak saat diterima
+            for(let i=0; i<30; i++){ setTimeout(createHeart, i*50); }
+        });
+
+        btnClose.addEventListener('click', () => {
+            modal.classList.remove('active');
+        });
+
+    </script>
+</body>
+</html>
